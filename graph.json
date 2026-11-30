@@ -8392,8 +8392,8 @@
   ],
   "metadata": {
     "generator": "scripts/graphify-build.py (AST-only)",
-    "generated_at": "2026-11-23T06:21:14Z",
-    "source_sha": "8f14135aed6f4095658a09fd0a132635274b5b88",
+    "generated_at": "2026-11-30T06:22:37Z",
+    "source_sha": "cf82c21438554745acc20169a87da4a3ad687402",
     "source_ref": "refs/heads/main",
     "node_count": 310,
     "edge_count": 685
