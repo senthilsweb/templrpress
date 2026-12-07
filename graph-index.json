@@ -21,10 +21,10 @@
         "internal/server",
         "templrpress-nextjs/src/lib",
         "cmd/root.go",
-        "templrpress-nextjs/src/components",
-        "templrpress-nextjs/src/app",
+        "scripts/graphify-build.py",
         "scripts/graphify-index.py",
-        "scripts/graphify-build.py"
+        "templrpress-nextjs/src/components",
+        "templrpress-nextjs/src/app"
       ]
     },
     "internal/server": {
@@ -35,12 +35,12 @@
         "server.go"
       ],
       "labels": [
-        "server.go",
-        "Assets",
+        "api.go",
+        "writeJSON()",
         "Server",
-        "New()",
-        "buildLoader()",
-        "emptyFS"
+        ".handleHealthz()",
+        ".handleReadyz()",
+        ".handleVersion()"
       ],
       "calls": [
         "internal/cms",
@@ -86,14 +86,14 @@
         "normalizeConfig()",
         "hero-orbit.tsx",
         "posOnCircle()",
-        "navbar.tsx"
+        "snapshot-image-block.tsx"
       ],
       "calls": [
-        "templrpress-nextjs/src/providers",
         "templrpress-nextjs/src/lib",
-        "templrpress-nextjs/src/app",
+        "templrpress-nextjs/src/providers",
+        "internal/config",
         "internal/cms",
-        "internal/config"
+        "templrpress-nextjs/src/app"
       ],
       "called_by": []
     },
@@ -107,12 +107,12 @@
         "utils.ts"
       ],
       "labels": [
-        "api.ts",
-        "getBaseUrl()",
-        "ApiClient",
-        ".constructor()",
-        ".buildUrl()",
-        ".get()"
+        "export-csv.ts",
+        "escapeCSV()",
+        "exportToCSV()",
+        "config.ts",
+        "filterEnabledNavItems()",
+        "flattenNavChildren()"
       ],
       "calls": [
         "internal/cms",
@@ -131,8 +131,8 @@
       ],
       "labels": [
         "page.tsx",
-        "not-found.tsx",
-        "NotFound()",
+        "layout.tsx",
+        "RootLayout()",
         "copy()",
         "error.tsx",
         "GlobalError()"
@@ -142,8 +142,8 @@
       ],
       "called_by": [
         "internal/server",
-        "templrpress-nextjs/src/lib",
-        "templrpress-nextjs/src/components"
+        "templrpress-nextjs/src/components",
+        "templrpress-nextjs/src/lib"
       ]
     },
     "internal/banner": {
@@ -199,25 +199,6 @@
       ],
       "called_by": []
     },
-    "templrpress-nextjs/src/providers": {
-      "entry_files": [
-        "config-provider.tsx",
-        "providers.tsx",
-        "theme-provider.tsx"
-      ],
-      "labels": [
-        "theme-provider.tsx",
-        "ThemeProvider()",
-        "useTheme()",
-        "providers.tsx",
-        "Providers()",
-        "config-provider.tsx"
-      ],
-      "calls": [],
-      "called_by": [
-        "templrpress-nextjs/src/components"
-      ]
-    },
     "scripts/graphify-build.py": {
       "entry_files": [
         "graphify-build.py"
@@ -231,6 +212,25 @@
         "internal/cms"
       ],
       "called_by": []
+    },
+    "templrpress-nextjs/src/providers": {
+      "entry_files": [
+        "config-provider.tsx",
+        "providers.tsx",
+        "theme-provider.tsx"
+      ],
+      "labels": [
+        "providers.tsx",
+        "Providers()",
+        "config-provider.tsx",
+        "ConfigProvider()",
+        "useConfig()",
+        "theme-provider.tsx"
+      ],
+      "calls": [],
+      "called_by": [
+        "templrpress-nextjs/src/components"
+      ]
     }
   }
 }
